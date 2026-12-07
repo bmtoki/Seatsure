@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -56,7 +57,7 @@ function show(v){
   out.textContent="";var k=norm(v);if(!k)return;
   if(!D){out.appendChild(el("p","empty","The list could not be loaded. Check your internet and try again."));return}
   var r=M[k];
-  if(!r){out.appendChild(el("p","empty","No seat found for “"+v.trim()+"”. Check your admission number. If it is right, today’s list may not be published yet."));return}
+  if(!r){out.appendChild(el("p","empty","No seat found for “"+v.trim()+"”. Check your admission number or student name. If it is right, today’s list may not be published yet."));return}
   var t=el("div","ticket");
   if(r[3])t.appendChild(el("p","who",r[3]));
   var b=el("div","blocks"),a=el("div","blk"),s=el("div","blk seat");
@@ -72,7 +73,15 @@ var sc=document.createElement("script");
 sc.src="data.js?t="+Date.now();
 sc.onload=function(){
   D=window.EXAM_DATA;
-  D.students.forEach(function(r){M[norm(r[0])]=r});
+  D.students.forEach(function(r){
+    M[norm(r[0])]=r;
+    if(r[3]){
+      M[norm(r[3])]=r;
+      String(r[3]).trim().split(/\s+/).forEach(function(name){
+        M[norm(name)]=r;
+      });
+    }
+  });
   foot.textContent=D.updated?"List updated "+D.updated:"";
 };
 sc.onerror=function(){foot.textContent="Could not load the list."};
