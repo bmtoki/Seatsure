@@ -1,7 +1,7 @@
 
 window.EXAM_DATA = {
   updated: "7 December 2026",
-  label: "SeatSure Test Examination",
+  label: "your exam. your seat",
   students: [
     ["RFBABBA001", "10", "H1"],
     ["RFBABBA002", "10", "H2"],
