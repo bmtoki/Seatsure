@@ -3,7 +3,7 @@ window.EXAM_DATA = {
   updated: "7 December 2026",
   label: "Your Exam. Your Seat.",
   students: [
-    ["BBA26001", "101", "01", "Aarav Menon"],
+    ["742008", "101", "01", "Hiba Fathima P"],
     ["BBA26002", "101", "02", "Adithya Nair"],
     ["BBA26003", "101", "03", "Arjun Kumar"],
     ["BBA26004", "101", "04", "Devika Suresh"],
